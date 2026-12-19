@@ -1,0 +1,235 @@
+.ut-homepage {
+  background: var(--bg);
+}
+
+.ut-homepage .ut-navbar {
+  background: var(--header);
+}
+
+.ut-homepage .ut-nav-inner {
+  min-height: 76px;
+}
+
+.ut-homepage .ut-nav-links {
+  gap: 26px;
+}
+
+.ut-homepage .ut-hero {
+  width: min(var(--max), calc(100% - 40px));
+  min-height: 520px;
+  margin: 28px auto 0;
+  padding: 58px 64px;
+  border: 0;
+  border-radius: 22px;
+  background: #111f45;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.ut-homepage .ut-hero-grid {
+  width: 100%;
+  min-height: 404px;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
+  gap: 52px;
+}
+
+.ut-homepage .ut-hero-content {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+
+.ut-homepage .ut-hero-visual {
+  display: grid;
+  place-items: center;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ut-homepage .ut-hero-logo {
+  width: 260px;
+  height: 260px;
+  object-fit: contain;
+  display: block;
+}
+
+.ut-homepage .ut-hero-grid .ut-mark {
+  width: 260px;
+  height: 260px;
+  border-color: rgba(255,255,255,.28);
+  background: rgba(255,255,255,.06);
+  color: #f59e2f;
+  font-size: 112px;
+}
+
+.ut-homepage .ut-hero h1 {
+  max-width: 620px;
+  color: #ffffff;
+  font-family: "Segoe UI", Arial, "Noto Sans Kannada", sans-serif;
+  font-size: clamp(46px, 5vw, 68px);
+  line-height: 1.12;
+  margin-bottom: 28px;
+  text-wrap: balance;
+}
+
+.ut-homepage .ut-hero-content > .ut-button {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #111f45 !important;
+  padding: 12px 18px;
+}
+
+.ut-homepage .ut-section {
+  padding: 76px 0;
+}
+
+.ut-homepage .ut-section-heading {
+  grid-template-columns: 1fr 0.72fr;
+  gap: 72px;
+  margin-bottom: 36px;
+}
+
+.ut-homepage .ut-section-heading h2 {
+  font-size: clamp(34px, 4vw, 46px);
+}
+
+.ut-homepage .ut-offering-grid {
+  gap: 22px;
+}
+
+.ut-homepage .ut-offering-card {
+  min-height: 310px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: var(--bg);
+  padding: 28px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.ut-homepage .ut-offering-card h3 {
+  margin-top: 20px;
+  font-size: 24px;
+  line-height: 1.22;
+}
+
+.ut-homepage .ut-offering-card .ut-offering-description {
+  margin: 18px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.ut-homepage .ut-offering-card .ut-offering-price {
+  margin: 28px 0 22px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ut-homepage .ut-offering-card .ut-button {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.ut-homepage .ut-section-soft {
+  background: var(--surface);
+}
+
+.ut-homepage .ut-section-soft .placeholder-block {
+  max-width: 780px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  padding: 22px 24px;
+}
+
+@media (max-width: 900px) {
+  .ut-homepage .ut-hero {
+    width: min(var(--max), calc(100% - 40px));
+    min-height: 0;
+    padding: 48px 42px;
+  }
+
+  .ut-homepage .ut-hero-grid {
+    grid-template-columns: minmax(220px, .7fr) minmax(0, 1fr);
+    min-height: 330px;
+    gap: 36px;
+  }
+
+  .ut-homepage .ut-hero-logo {
+    width: 210px;
+    height: 210px;
+  }
+
+  .ut-homepage .ut-hero-grid .ut-mark {
+    display: grid;
+    width: 210px;
+    height: 210px;
+    font-size: 92px;
+  }
+
+  .ut-homepage .ut-hero h1 {
+    font-size: clamp(42px, 7vw, 58px);
+  }
+
+  .ut-homepage .ut-section-heading {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 680px) {
+  .ut-homepage .ut-nav-inner {
+    min-height: 68px;
+  }
+
+  .ut-homepage .ut-hero {
+    width: calc(100% - 28px);
+    margin-top: 18px;
+    padding: 34px 24px 38px;
+    border-radius: 16px;
+  }
+
+  .ut-homepage .ut-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ut-homepage .ut-hero-content,
+  .ut-homepage .ut-hero-visual {
+    grid-column: 1;
+  }
+
+  .ut-homepage .ut-hero-content {
+    grid-row: 1;
+  }
+
+  .ut-homepage .ut-hero-visual {
+    display: grid;
+    grid-row: 2;
+  }
+
+  .ut-homepage .ut-hero-logo {
+    width: 160px;
+    height: 160px;
+  }
+
+  .ut-homepage .ut-hero-grid .ut-mark {
+    width: 160px;
+    height: 160px;
+    font-size: 72px;
+  }
+
+  .ut-homepage .ut-hero h1 {
+    font-size: 39px;
+  }
+
+  .ut-homepage .ut-section {
+    padding: 58px 0;
+  }
+
+  .ut-homepage .ut-offering-card {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interviews | UTKARNA</title>
+  <meta name="description" content="Podcast and interview appearances involving UTKARNA, listed as approved YouTube links become available.">
+  <script>try{if(localStorage.getItem("utkarna-theme")==="dark"){document.documentElement.dataset.theme="dark"}}catch(e){}</script>
+  <link rel="stylesheet" href="../css/utkarna.css">
+  <style>
+    #ut-media-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 32px; border: 0; }
+    #ut-media-list .ut-media-entry { display: block; border: 0; padding: 0; min-width: 0; text-align: center; }
+    #ut-media-list .ut-media-entry h2 { font-family: Georgia, "Times New Roman", serif; color: var(--accent); font-size: 20px; line-height: 1.2; margin: 0 0 8px; letter-spacing: 0; text-wrap: balance; }
+    #ut-media-list .ut-entry-meta { margin: 0 0 14px; color: var(--muted); line-height: 1.4; }
+    #ut-media-list .ut-thumbnail { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 0; padding: 0; background: var(--surface-strong); cursor: pointer; }
+    #ut-media-list .ut-thumbnail img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #ut-media-list .ut-thumbnail::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; display: grid; place-items: center; border: 3px solid #fff; border-radius: 50%; background: rgba(0, 0, 0, .72); color: #fff; font-size: 22px; padding-left: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+    #ut-media-list .ut-media-player { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #000; }
+    #ut-media-list .ut-entry-description { margin: 12px 0 8px; }
+    @media (max-width: 680px) {
+      #ut-media-list { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="ut-skip-link" href="#main">Skip to main content</a>
+  <header class="ut-navbar"><div class="ut-container ut-nav-inner">
+    <a class="ut-brand" href="../index.html" aria-label="UTKARNA home"><span>UT</span>KARNA</a>
+    <button class="ut-nav-toggle" type="button" aria-expanded="false" aria-controls="ut-nav-links">Menu</button>
+    <nav id="ut-nav-links" class="ut-nav-links" aria-label="Primary">
+      <a href="../index.html">Home</a><a href="../about/">About</a><a href="../learn/">Learn</a><a href="../articles/">Articles</a><a class="active" href="./" aria-current="page">Interviews</a><a href="../contact/">Contact</a>
+    </nav>
+    <button class="ut-theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark</button>
+  </div></header>
+  <main id="main">
+    <section class="ut-page-head"><div class="ut-container"><p class="ut-eyebrow">Interviews</p><h1>Podcast and interview appearances.</h1></div></section>
+    <section class="ut-section"><div class="ut-container"><div id="ut-media-list" class="ut-editorial-list"></div></div></section>
+  </main>
+  <footer class="ut-footer"><div class="ut-container ut-footer-inner"><p><strong>UTKARNA</strong> · Independent Bitcoin education</p><p><a href="../contact/">Contact UTKARNA</a></p></div></footer>
+  <script src="../data/media.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var list = document.getElementById("ut-media-list");
+      var entries = window.UtkarnaMedia || [];
+      var youtubeReady = false;
+      var pendingPlayers = [];
+
+      window.onYouTubeIframeAPIReady = function () {
+        youtubeReady = true;
+        pendingPlayers.forEach(function (pending) { createPlayer(pending.slot, pending.videoId); });
+        pendingPlayers = [];
+      };
+
+      function loadYouTubeApi() {
+        if (document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) return;
+        var script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(script);
+      }
+
+      function createPlayer(slot, videoId) {
+        new YT.Player(slot, {
+          width: "100%",
+          height: "100%",
+          host: "https://www.youtube-nocookie.com",
+          videoId: videoId,
+          playerVars: { rel: 0, autoplay: 1, mute: 0 },
+          events: {
+            onReady: function (event) {
+              event.target.setVolume(80);
+              event.target.playVideo();
+              var iframe = event.target.getIframe();
+              iframe.classList.add("ut-media-player");
+            }
+          }
+        });
+      }
+
+      entries.forEach(function (entry) {
+        var article = document.createElement("article");
+        article.className = "ut-media-entry";
+
+        var thumbnail = document.createElement("button");
+        thumbnail.type = "button";
+        thumbnail.className = "ut-thumbnail";
+        thumbnail.setAttribute("aria-label", "Watch interview on YouTube");
+        var image = document.createElement("img");
+        image.src = "https://i.ytimg.com/vi/" + encodeURIComponent(entry.videoId) + "/hqdefault.jpg";
+        image.alt = "";
+        image.loading = "lazy";
+        thumbnail.appendChild(image);
+        thumbnail.addEventListener("click", function () {
+          var slot = document.createElement("div");
+          slot.className = "ut-media-player";
+          thumbnail.replaceWith(slot);
+          if (youtubeReady) createPlayer(slot, entry.videoId);
+          else {
+            pendingPlayers.push({ slot: slot, videoId: entry.videoId });
+            loadYouTubeApi();
+          }
+        });
+
+        article.appendChild(thumbnail);
+        list.appendChild(article);
+      });
+    })();
+  </script>
+  <script src="../js/utkarna.js"></script>
+</body>
+</html>
