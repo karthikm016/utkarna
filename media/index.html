@@ -13,7 +13,7 @@
     #ut-media-list .ut-media-entry h2 { font-family: Georgia, "Times New Roman", serif; color: var(--accent); font-size: 20px; line-height: 1.2; margin: 0 0 8px; letter-spacing: 0; text-wrap: balance; }
     #ut-media-list .ut-entry-meta { margin: 0 0 14px; color: var(--muted); line-height: 1.4; }
     #ut-media-list .ut-thumbnail { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 0; padding: 0; background: var(--surface-strong); cursor: pointer; }
-    #ut-media-list .ut-thumbnail img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #ut-media-list .ut-thumbnail img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
     #ut-media-list .ut-thumbnail::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; display: grid; place-items: center; border: 3px solid #fff; border-radius: 50%; background: rgba(0, 0, 0, .72); color: #fff; font-size: 22px; padding-left: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
     #ut-media-list .ut-media-player { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #000; }
     #ut-media-list .ut-entry-description { margin: 12px 0 8px; }
