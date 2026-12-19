@@ -8,6 +8,7 @@
   <script>try{if(localStorage.getItem("utkarna-theme")==="dark"){document.documentElement.dataset.theme="dark"}}catch(e){}</script>
   <link rel="stylesheet" href="css/utkarna.css">
   <link rel="stylesheet" href="css/homepage.css">
+  <link rel="stylesheet" href="css/homepage-media.css">
 </head>
 <body class="ut-homepage">
   <a class="ut-skip-link" href="#main">Skip to main content</a>
@@ -69,12 +70,14 @@
       <div class="ut-container">
         <p class="ut-eyebrow">Featured Interviews</p>
         <h2>Conversations and appearances.</h2>
-        <div class="placeholder-block"><strong>Interview appearances</strong><span>Featured appearances will be listed when approved YouTube links are available.</span></div>
+        <div id="ut-home-featured-interviews" class="ut-home-featured-interviews"></div>
         <a class="ut-button ut-button-secondary" href="media/">View interviews</a>
       </div>
     </section>
   </main>
   <footer class="ut-footer"><div class="ut-container ut-footer-inner"><p><strong>UTKARNA</strong> · Independent Bitcoin education</p><p><a href="contact/">Contact UTKARNA</a></p></div></footer>
+  <script src="data/media.js"></script>
+  <script src="js/homepage-media.js"></script>
   <script src="js/utkarna.js"></script>
 </body>
 </html>

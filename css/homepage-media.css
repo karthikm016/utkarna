@@ -1,0 +1,64 @@
+.ut-home-featured-interviews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin: 28px 0 24px;
+}
+
+.ut-home-featured-interviews .ut-home-interview {
+  min-width: 0;
+}
+
+.ut-home-featured-interviews .ut-home-interview-thumbnail,
+.ut-home-featured-interviews .ut-home-interview-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+
+.ut-home-featured-interviews .ut-home-interview-thumbnail {
+  position: relative;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface-strong);
+  cursor: pointer;
+}
+
+.ut-home-featured-interviews .ut-home-interview-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ut-home-featured-interviews .ut-home-interview-thumbnail::after {
+  content: "▶";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: rgba(0,0,0,.72);
+  color: #fff;
+  font-size: 22px;
+  padding-left: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+
+.ut-home-featured-interviews .ut-home-interview-player {
+  border: 0;
+  background: #000;
+}
+
+@media (max-width: 680px) {
+  .ut-home-featured-interviews {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
