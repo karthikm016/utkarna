@@ -36,6 +36,7 @@
     if (entry.date) {
       var meta = document.createElement("p");
       meta.className = "ut-article-entry-meta";
+      meta.lang = "en";
       meta.textContent = entry.publication ? entry.date + " | " + entry.publication : entry.date;
       content.appendChild(meta);
     }
@@ -50,6 +51,7 @@
     var readLink = document.createElement("a");
     readLink.className = "ut-article-entry-read";
     readLink.href = entry.url || "#";
+    readLink.lang = "en";
     readLink.textContent = "Read Article";
     content.appendChild(readLink);
     card.appendChild(content);
