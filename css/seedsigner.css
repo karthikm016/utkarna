@@ -1,0 +1,38 @@
+.ut-seed-hero {
+  padding: 48px 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.ut-seed-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.ut-seed-hero h1 { font-size: clamp(36px, 5vw, 58px); }
+.ut-seed-hero-grid > div { max-width: 720px; }
+.ut-seed-price { margin: 20px 0 4px; font-size: 32px; font-weight: 800; }
+.ut-seed-included { max-width: 500px; }
+.ut-seed-hero .ut-actions, .ut-seed-final .ut-actions { margin-top: 16px; }
+.ut-seed-photo { margin: 0; }
+.ut-seed-photo img { display: block; width: 100%; height: auto; object-fit: contain; }
+.ut-seed-hero-photo { max-width: 625px; justify-self: center; }
+.ut-seed-section { padding: 64px 0; }
+.ut-seed-section h2 { font-size: clamp(30px, 4vw, 42px); }
+.ut-seed-cards { display: grid; gap: 12px; }
+.ut-seed-cards article {
+  padding: 18px 20px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
+.ut-seed-cards h3 { font-size: 20px; }
+.ut-seed-cards p { margin-bottom: 0; }
+.ut-seed-backup { margin: 24px 0 0; }
+.ut-seed-narrow { max-width: 800px; }
+.ut-seed-final { margin-top: 24px; padding: 24px; border: 1px solid var(--line); background: var(--bg); }
+.ut-seed-final .ut-seed-price { margin-top: 0; }
+@media (max-width: 800px) {
+  .ut-seed-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .ut-seed-hero, .ut-seed-section { padding: 40px 0; }
+  .ut-seed-hero-photo { grid-row: 1; max-width: 360px; }
+}

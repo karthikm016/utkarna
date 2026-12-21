@@ -9,6 +9,13 @@
   min-width: 0;
 }
 
+.ut-home-featured-interviews .ut-home-interview-title {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
 .ut-home-featured-interviews .ut-home-interview-thumbnail,
 .ut-home-featured-interviews .ut-home-interview-player {
   width: 100%;

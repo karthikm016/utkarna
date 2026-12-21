@@ -4,13 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interviews | UTKARNA</title>
-  <meta name="description" content="Podcast and interview appearances involving UTKARNA, listed as approved YouTube links become available.">
+  <meta name="description" content="Watch UTKARNA's podcast and interview appearances on Bitcoin, money and the economy.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interviews | UTKARNA">
+  <meta property="og:description" content="Watch UTKARNA's podcast and interview appearances on Bitcoin, money and the economy.">
+  <link rel="icon" href="../images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
   <script>try{if(localStorage.getItem("utkarna-theme")==="dark"){document.documentElement.dataset.theme="dark"}}catch(e){}</script>
   <link rel="stylesheet" href="../css/utkarna.css">
   <style>
     #ut-media-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 32px; border: 0; }
     #ut-media-list .ut-media-entry { display: block; border: 0; padding: 0; min-width: 0; text-align: center; }
-    #ut-media-list .ut-media-entry h2 { font-family: Georgia, "Times New Roman", serif; color: var(--accent); font-size: 20px; line-height: 1.2; margin: 0 0 8px; letter-spacing: 0; text-wrap: balance; }
+    #ut-media-list .ut-media-entry h2 { color: var(--text); font-size: 16px; line-height: 1.4; margin: 12px 0 0; letter-spacing: 0; text-wrap: balance; }
     #ut-media-list .ut-entry-meta { margin: 0 0 14px; color: var(--muted); line-height: 1.4; }
     #ut-media-list .ut-thumbnail { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 0; padding: 0; background: var(--surface-strong); cursor: pointer; }
     #ut-media-list .ut-thumbnail img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
@@ -25,7 +32,7 @@
 <body>
   <a class="ut-skip-link" href="#main">Skip to main content</a>
   <header class="ut-navbar"><div class="ut-container ut-nav-inner">
-    <a class="ut-brand" href="../index.html" aria-label="UTKARNA home"><span>UT</span>KARNA</a>
+    <a class="ut-brand" href="../index.html" aria-label="UTKARNA home"><img src="../images/utkarna-logo.png" width="1106" height="344" alt=""></a>
     <button class="ut-nav-toggle" type="button" aria-expanded="false" aria-controls="ut-nav-links">Menu</button>
     <nav id="ut-nav-links" class="ut-nav-links" aria-label="Primary">
       <a href="../index.html">Home</a><a href="../about/">About</a><a href="../learn/">Offerings</a><a href="../articles/">Articles</a><a class="active" href="./" aria-current="page">Interviews</a><a href="../contact/">Contact</a>
@@ -49,7 +56,7 @@
 
       window.onYouTubeIframeAPIReady = function () {
         youtubeReady = true;
-        pendingPlayers.forEach(function (pending) { createPlayer(pending.slot, pending.videoId); });
+        pendingPlayers.forEach(function (pending) { createPlayer(pending.slot, pending.videoId, pending.title); });
         pendingPlayers = [];
       };
 
@@ -60,7 +67,7 @@
         document.head.appendChild(script);
       }
 
-      function createPlayer(slot, videoId) {
+      function createPlayer(slot, videoId, title) {
         new YT.Player(slot, {
           width: "100%",
           height: "100%",
@@ -73,6 +80,7 @@
               event.target.playVideo();
               var iframe = event.target.getIframe();
               iframe.classList.add("ut-media-player");
+              iframe.title = title;
             }
           }
         });
@@ -85,7 +93,7 @@
         var thumbnail = document.createElement("button");
         thumbnail.type = "button";
         thumbnail.className = "ut-thumbnail";
-        thumbnail.setAttribute("aria-label", "Watch interview on YouTube");
+        thumbnail.setAttribute("aria-label", "Play interview: " + entry.title);
         var image = document.createElement("img");
         image.src = "https://i.ytimg.com/vi/" + encodeURIComponent(entry.videoId) + "/hqdefault.jpg";
         image.alt = "";
@@ -95,14 +103,17 @@
           var slot = document.createElement("div");
           slot.className = "ut-media-player";
           thumbnail.replaceWith(slot);
-          if (youtubeReady) createPlayer(slot, entry.videoId);
+          if (youtubeReady) createPlayer(slot, entry.videoId, entry.title);
           else {
-            pendingPlayers.push({ slot: slot, videoId: entry.videoId });
+            pendingPlayers.push({ slot: slot, videoId: entry.videoId, title: entry.title });
             loadYouTubeApi();
           }
         });
 
         article.appendChild(thumbnail);
+        var title = document.createElement("h2");
+        title.textContent = entry.title;
+        article.appendChild(title);
         list.appendChild(article);
       });
     })();

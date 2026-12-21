@@ -11,6 +11,14 @@
   padding: 46px 0 36px;
 }
 
+.ut-page-head h1.articles-heading {
+  margin: 0;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.65;
+  letter-spacing: .16em;
+}
+
 #ut-article-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -55,7 +63,7 @@ html[data-theme="dark"] .ut-article-entry {
 }
 
 .ut-article-entry h2 {
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 25px;
   line-height: 1.16;

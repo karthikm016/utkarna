@@ -10,7 +10,7 @@
 
   window.onYouTubeIframeAPIReady = function () {
     youtubeReady = true;
-    pendingPlayers.forEach(function (pending) { createPlayer(pending.slot, pending.videoId); });
+    pendingPlayers.forEach(function (pending) { createPlayer(pending.slot, pending.videoId, pending.title); });
     pendingPlayers = [];
   };
 
@@ -21,7 +21,7 @@
     document.head.appendChild(script);
   }
 
-  function createPlayer(slot, videoId) {
+  function createPlayer(slot, videoId, title) {
     new YT.Player(slot, {
       width: "100%",
       height: "100%",
@@ -32,7 +32,9 @@
         onReady: function (event) {
           event.target.setVolume(80);
           event.target.playVideo();
-          event.target.getIframe().classList.add("ut-home-interview-player");
+          var iframe = event.target.getIframe();
+          iframe.classList.add("ut-home-interview-player");
+          iframe.title = title;
         }
       }
     });
@@ -45,7 +47,7 @@
     var thumbnail = document.createElement("button");
     thumbnail.type = "button";
     thumbnail.className = "ut-home-interview-thumbnail";
-    thumbnail.setAttribute("aria-label", "Play featured interview");
+    thumbnail.setAttribute("aria-label", "Play interview: " + entry.title);
 
     var image = document.createElement("img");
     image.src = "https://i.ytimg.com/vi/" + encodeURIComponent(entry.videoId) + "/hqdefault.jpg";
@@ -57,14 +59,18 @@
       var slot = document.createElement("div");
       slot.className = "ut-home-interview-player";
       thumbnail.replaceWith(slot);
-      if (youtubeReady) createPlayer(slot, entry.videoId);
+      if (youtubeReady) createPlayer(slot, entry.videoId, entry.title);
       else {
-        pendingPlayers.push({ slot: slot, videoId: entry.videoId });
+        pendingPlayers.push({ slot: slot, videoId: entry.videoId, title: entry.title });
         loadYouTubeApi();
       }
     });
 
     item.appendChild(thumbnail);
+    var title = document.createElement("h3");
+    title.className = "ut-home-interview-title";
+    title.textContent = entry.title;
+    item.appendChild(title);
     list.appendChild(item);
   });
 })();
