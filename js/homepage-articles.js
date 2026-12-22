@@ -20,6 +20,7 @@
 
     var title = document.createElement("h3");
     title.textContent = entry.title;
+    if (/[\u0C80-\u0CFF]/.test(entry.title)) title.lang = "kn";
     link.appendChild(title);
     list.appendChild(link);
   });
