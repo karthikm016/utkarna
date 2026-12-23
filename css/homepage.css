@@ -71,6 +71,13 @@
   margin-bottom: 28px;
   text-wrap: balance;
 }
+.ut-homepage .ut-hero-supporting {
+  max-width: 620px;
+  margin: -12px 0 22px;
+  color: rgba(255,255,255,.86);
+  font-size: 17px;
+  line-height: 1.5;
+}
 
 .ut-homepage .ut-hero-content > .ut-button {
   background: #ffffff;
@@ -152,6 +159,10 @@
 
 .ut-homepage .ut-view-offerings {
   margin-top: 28px;
+}
+
+.ut-homepage .ut-home-educator .ut-prose h2 {
+  margin-top: 0;
 }
 
 .ut-home-featured-articles {
@@ -247,13 +258,15 @@
   .ut-homepage .ut-hero {
     width: calc(100% - 28px);
     margin-top: 18px;
-    padding: 34px 24px 38px;
+    min-height: 0;
+    padding: 26px 24px 28px;
     border-radius: 16px;
   }
 
   .ut-homepage .ut-hero-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    min-height: 0;
+    gap: 20px;
   }
 
   .ut-homepage .ut-hero-content,
@@ -283,6 +296,18 @@
 
   .ut-homepage .ut-hero h1 {
     font-size: 39px;
+    margin-bottom: 22px;
+  }
+
+  .ut-homepage .ut-hero-supporting {
+    margin: -12px 0 18px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .ut-homepage .ut-hero-logo {
+    width: 128px;
+    height: 128px;
   }
 
   .ut-homepage .ut-section {
