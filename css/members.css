@@ -21,6 +21,9 @@
 .ut-members-panel button:disabled { cursor: wait; opacity: .7; }
 .ut-members-course-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .ut-members-course-heading button { cursor: pointer; }
+.ut-members-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.ut-members-card { border: 1px solid var(--line); border-top: 3px solid var(--accent); background: var(--surface); padding: 24px; }
+.ut-members-card h2 { font-size: 25px; }
 .ut-course-answer li { margin-bottom: 8px; }
 .ut-members-lessons { padding-left: 24px; }
 .ut-members-lesson summary { overflow-wrap: anywhere; }

@@ -1,7 +1,17 @@
-[
-  {
-    "hash": "d7d6bea8f7f7a2e20c9e5a9bf17c298847edf8df5ea016a37ad5317e1f96bfdb",
-    "expiry": "2027-12-31",
-    "status": "active"
-  }
-]
+{
+  "members": [
+    {
+      "hash": "d7d6bea8f7f7a2e20c9e5a9bf17c298847edf8df5ea016a37ad5317e1f96bfdb",
+      "courses": {
+        "bitcoin-technical-community": {
+          "status": "active",
+          "expiry": "2027-12-31"
+        },
+        "mastering-bitcoin": {
+          "status": "active",
+          "expiry": "2027-12-31"
+        }
+      }
+    }
+  ]
+}

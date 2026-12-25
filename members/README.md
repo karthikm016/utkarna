@@ -2,7 +2,7 @@
 
 The login is at `/members/`. Serve the repository over HTTPS or localhost:
 Web Crypto and membership fetching do not work reliably from a `file://` URL.
-An empty `data/members.json` prevents all member logins.
+An empty `members` array in `data/members.json` prevents all member logins.
 
 ## Manage members
 
@@ -26,35 +26,67 @@ try {
 }
 ```
 
-Add a record to the JSON array in `data/members.json`, replacing the placeholder
-with the calculated hash. Separate multiple records with commas; each hash
-must appear only once.
+Add a record to the `members` array in `data/members.json`, replacing the
+placeholder with the calculated hash. Separate multiple records with commas;
+each hash must appear only once.
 
 ```json
-[
-  {
-    "hash": "REPLACE_WITH_64_CHARACTER_LOWERCASE_HASH",
-    "expiry": "2027-12-31",
-    "status": "active"
-  }
-]
+{
+  "members": [
+    {
+      "hash": "REPLACE_WITH_64_CHARACTER_LOWERCASE_HASH",
+      "courses": {
+        "bitcoin-community": { "status": "active", "expiry": "2027-12-31" },
+        "advanced-bitcoin": { "status": "inactive", "expiry": null }
+      }
+    }
+  ]
+}
 ```
 
-Never put phone numbers in the file. To renew, update the expiry and set the
-status to `active`. To deactivate, set it to `inactive`. Expiry is inclusive
-through the end of the date in India. Invalid records prevent verification.
+Never put phone numbers in the file. The supported course IDs are
+`bitcoin-community` and `advanced-bitcoin`. Each course has an independent entitlement:
+add its course ID under `courses`, set its status to `active`, and provide its
+own expiry. A course can be omitted when the member has no entitlement.
+To renew, update that course's expiry and status; to deactivate, set its status
+to `inactive` (its expiry can be `null`). Active entitlements require a valid
+`YYYY-MM-DD` expiry, inclusive through the end of the date in India. An expired
+or inactive course does not prevent access to another active, unexpired course.
+There is no separate membership-level status or expiry. Invalid records prevent
+verification. A recognised member with no available active courses can log in
+but cannot open course content.
 Changes take effect only after the owner commits, pushes and GitHub Pages
 publishes them; cached deployment content may take time to update.
 
+After editing membership data and before committing or pushing, open PowerShell
+in the repository root and run:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\members\validate-members.ps1
+```
+
+Correct any reported errors and rerun until it reports the data is valid.
+The execution-policy option applies only to that PowerShell process.
+This checks the JSON structure, unique hashes, the two supported course IDs, statuses and dates;
+it does not verify enrolments or publish changes. Invalid data blocks membership
+verification for everyone, so do not publish until the check passes.
+
 ## Course content and limitations
 
-Module 1 contains the first two approved videos. The remaining lessons and
-video links still need to be supplied by the owner. Add approved lessons to the
-appropriate module in `members/course.html`, following the existing lesson
-markup with its YouTube video ID, title and link.
+Edit `data/courses.js` to add or reorder modules and lessons. Each module has
+a `title`, a `topics` array and a `lessons` array. Add an approved lesson as
+`{ title: "Lesson title", videoId: "11-character-ID" }`; the order in the array
+is the display order. Kannada lesson titles can include `lang: "kn"`. The
+community course retains its modules and videos. Mastering Bitcoin: The Advanced
+Technical Masterclass is published with one video and is available to members
+with an active, unexpired `advanced-bitcoin` entitlement.
+
+The old `/members/course.html` address redirects to the community course,
+which performs the same entitlement checks as its new address.
 
 This is a convenience gate, not secure authentication. The JSON, phone-number
 hashes, course HTML and any video URLs are public. Phone-number hashes can be
 enumerated, browser checks can be bypassed, and unlisted videos can be shared.
 The session stores the hash, not the phone number, in the current browser tab.
-Membership is checked again when the course page opens or is restored.
+Returning to member login in that tab rechecks the session and opens Learning.
+Membership is also checked again when a protected page opens or is restored.

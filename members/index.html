@@ -15,30 +15,32 @@
     <a class="ut-brand" href="../index.html" aria-label="UTKARNA home"><img src="../images/utkarna-logo.png" width="1106" height="344" alt=""></a>
     <button class="ut-nav-toggle" type="button" aria-expanded="false" aria-controls="ut-nav-links">Menu</button>
     <nav id="ut-nav-links" class="ut-nav-links" aria-label="Primary">
-      <a href="../index.html">Home</a><a href="../about/">About</a><a href="../learn/">Offerings</a><a href="../articles/">Articles</a><a href="../media/">Interviews</a><a href="../contact/">Contact</a>
+      <a href="../index.html">Home</a><a href="../about/">About</a><a href="/bitcoin-learning/">Bitcoin Learning</a><a href="../articles/">Articles</a><a href="../media/">Interviews</a><a href="../contact/">Contact</a>
+      <a href="/members/" class="active" aria-current="page">Member Login</a>
     </nav>
     <button class="ut-theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark</button>
   </div></header>
   <main id="main" class="ut-members-main">
     <div class="ut-container ut-members-container">
       <p class="ut-eyebrow">UTKARNA community</p>
-      <h1>Bitcoin Technical Community</h1>
+      <h1>UTKARNA Member Login</h1>
       <section class="ut-members-panel" aria-labelledby="login-heading">
-        <h2 id="login-heading">Member Login</h2>
+        <h2 id="login-heading">Sign in</h2>
         <p>Enter your registered 10-digit WhatsApp number without the country code.</p>
         <form id="member-login" novalidate>
           <label for="member-number">WhatsApp Number</label>
           <input id="member-number" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="32" aria-describedby="member-hint member-message">
           <p id="member-hint" class="ut-members-hint">Exactly 10 digits; no spaces or +91.</p>
           <p id="member-message" class="ut-members-message" role="status" aria-live="polite"></p>
-          <button class="ut-button" id="member-submit" type="submit" disabled>Login</button>
+          <span id="member-submit-control"><button class="ut-button" id="member-submit" type="submit" disabled>Login</button></span>
         </form>
+        <div id="script-load-error" hidden><button class="ut-button ut-button-secondary" type="button" onclick="window.location.reload()">Reload page</button></div>
         <noscript><p>JavaScript is required to verify membership.</p></noscript>
       </section>
     </div>
   </main>
   <footer class="ut-footer"><div class="ut-container ut-footer-inner"><p><strong>UTKARNA</strong> · Independent Bitcoin education</p><p><a href="../contact/">Contact UTKARNA</a></p></div></footer>
   <script src="../js/utkarna.js"></script>
-  <script src="../js/members.js" defer></script>
+  <script src="../js/members.js" defer onerror="document.getElementById('member-message').textContent='Unable to load the member portal. Please reload the page.';document.getElementById('member-submit-control').hidden=true;document.getElementById('script-load-error').hidden=false"></script>
 </body>
 </html>

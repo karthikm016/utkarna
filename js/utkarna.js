@@ -25,11 +25,11 @@
       if (event.key === "Escape") {
         var wasOpen = navLinks.classList.contains("open");
         setMenu(false);
-        if (wasOpen && window.innerWidth <= 680) navToggle.focus();
+        if (wasOpen && window.innerWidth <= 900) navToggle.focus();
       }
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 680) setMenu(false);
+      if (window.innerWidth > 900) setMenu(false);
     });
   }
 
