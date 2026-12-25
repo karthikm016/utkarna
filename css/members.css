@@ -1,0 +1,36 @@
+.ut-members-main { min-height: 65vh; padding: 64px 0 80px; }
+.ut-members-container { max-width: 860px; }
+.ut-members-container h1 { font-size: clamp(36px, 6vw, 58px); overflow-wrap: anywhere; }
+.ut-members-panel {
+  max-width: 560px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: var(--surface);
+}
+.ut-members-panel h2, .ut-members-course-heading h2 { font-size: clamp(28px, 4vw, 36px); }
+.ut-members-panel label { display: block; margin-bottom: 6px; font-weight: 700; }
+.ut-members-panel input {
+  width: 100%; min-height: 48px; padding: 10px 12px;
+  border: 1px solid var(--muted); border-radius: 5px;
+  background: var(--bg); color: var(--text);
+}
+.ut-members-hint { margin: 8px 0 16px; color: var(--muted); font-size: 14px; }
+.ut-members-message { min-height: 1.65em; margin: 12px 0; }
+.ut-members-panel button { cursor: pointer; }
+.ut-members-panel button:disabled { cursor: wait; opacity: .7; }
+.ut-members-course-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ut-members-course-heading button { cursor: pointer; }
+.ut-course-answer li { margin-bottom: 8px; }
+.ut-members-lessons { padding-left: 24px; }
+.ut-members-lesson summary { overflow-wrap: anywhere; }
+.ut-course-accordion .ut-members-lesson:not([open]) > summary::after { content: "+"; }
+.ut-members-lesson p { margin: 12px 0; }
+.ut-members-video iframe {
+  display: block; width: 100%; aspect-ratio: 16 / 9;
+  margin-top: 16px; border: 0; background: #000;
+}
+@media (max-width: 680px) {
+  .ut-members-main { padding: 42px 0 56px; }
+  .ut-members-panel { padding: 20px; }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Member Login | UTKARNA</title>
+  <link rel="icon" href="../images/favicon.ico" sizes="any">
+  <script>try{if(localStorage.getItem("utkarna-theme")==="dark"){document.documentElement.dataset.theme="dark"}}catch(e){}</script>
+  <link rel="stylesheet" href="../css/utkarna.css">
+  <link rel="stylesheet" href="../css/members.css">
+</head>
+<body data-members-page="login">
+  <a class="ut-skip-link" href="#main">Skip to main content</a>
+  <header class="ut-navbar"><div class="ut-container ut-nav-inner">
+    <a class="ut-brand" href="../index.html" aria-label="UTKARNA home"><img src="../images/utkarna-logo.png" width="1106" height="344" alt=""></a>
+    <button class="ut-nav-toggle" type="button" aria-expanded="false" aria-controls="ut-nav-links">Menu</button>
+    <nav id="ut-nav-links" class="ut-nav-links" aria-label="Primary">
+      <a href="../index.html">Home</a><a href="../about/">About</a><a href="../learn/">Offerings</a><a href="../articles/">Articles</a><a href="../media/">Interviews</a><a href="../contact/">Contact</a>
+    </nav>
+    <button class="ut-theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark</button>
+  </div></header>
+  <main id="main" class="ut-members-main">
+    <div class="ut-container ut-members-container">
+      <p class="ut-eyebrow">UTKARNA community</p>
+      <h1>Bitcoin Technical Community</h1>
+      <section class="ut-members-panel" aria-labelledby="login-heading">
+        <h2 id="login-heading">Member Login</h2>
+        <p>Enter your registered 10-digit WhatsApp number without the country code.</p>
+        <form id="member-login" novalidate>
+          <label for="member-number">WhatsApp Number</label>
+          <input id="member-number" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="32" aria-describedby="member-hint member-message">
+          <p id="member-hint" class="ut-members-hint">Exactly 10 digits; no spaces or +91.</p>
+          <p id="member-message" class="ut-members-message" role="status" aria-live="polite"></p>
+          <button class="ut-button" id="member-submit" type="submit" disabled>Login</button>
+        </form>
+        <noscript><p>JavaScript is required to verify membership.</p></noscript>
+      </section>
+    </div>
+  </main>
+  <footer class="ut-footer"><div class="ut-container ut-footer-inner"><p><strong>UTKARNA</strong> · Independent Bitcoin education</p><p><a href="../contact/">Contact UTKARNA</a></p></div></footer>
+  <script src="../js/utkarna.js"></script>
+  <script src="../js/members.js" defer></script>
+</body>
+</html>
