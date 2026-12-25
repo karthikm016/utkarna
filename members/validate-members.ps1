@@ -49,7 +49,7 @@ for ($i = 0; $i -lt $data.members.Count; $i++) {
     }
     foreach ($course in $member.courses.PSObject.Properties) {
         $access = $course.Value
-        if ($course.Name -cnotin @('bitcoin-community', 'advanced-bitcoin')) {
+        if ($course.Name -cnotin @('bitcoin-technical-community', 'mastering-bitcoin')) {
             throw "$label has an unknown course ID '$($course.Name)'."
         }
         if ($access -isnot [pscustomobject] -or

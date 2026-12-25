@@ -1,6 +1,7 @@
 window.UTKARNA_COURSES = [
   {
-    id: "bitcoin-community",
+    id: "bitcoin-technical-community",
+    pageSlug: "bitcoin-community",
     title: "Bitcoin Technical Community",
     description: "Learn about money, Bitcoin and self-custody with the Kannada community.",
     published: true,
@@ -43,7 +44,8 @@ window.UTKARNA_COURSES = [
     ]
   },
   {
-    id: "advanced-bitcoin",
+    id: "mastering-bitcoin",
+    pageSlug: "advanced-bitcoin",
     title: "Mastering Bitcoin: The Advanced Technical Masterclass",
     description: "Explore the technical aspects of the Mastering Bitcoin book.",
     published: true,

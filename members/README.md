@@ -36,8 +36,8 @@ each hash must appear only once.
     {
       "hash": "REPLACE_WITH_64_CHARACTER_LOWERCASE_HASH",
       "courses": {
-        "bitcoin-community": { "status": "active", "expiry": "2027-12-31" },
-        "advanced-bitcoin": { "status": "inactive", "expiry": null }
+        "bitcoin-technical-community": { "status": "active", "expiry": "2027-12-31" },
+        "mastering-bitcoin": { "status": "inactive", "expiry": null }
       }
     }
   ]
@@ -45,7 +45,7 @@ each hash must appear only once.
 ```
 
 Never put phone numbers in the file. The supported course IDs are
-`bitcoin-community` and `advanced-bitcoin`. Each course has an independent entitlement:
+`bitcoin-technical-community` and `mastering-bitcoin`. Each course has an independent entitlement:
 add its course ID under `courses`, set its status to `active`, and provide its
 own expiry. A course can be omitted when the member has no entitlement.
 To renew, update that course's expiry and status; to deactivate, set its status
@@ -79,7 +79,10 @@ a `title`, a `topics` array and a `lessons` array. Add an approved lesson as
 is the display order. Kannada lesson titles can include `lang: "kn"`. The
 community course retains its modules and videos. Mastering Bitcoin: The Advanced
 Technical Masterclass is published with one video and is available to members
-with an active, unexpired `advanced-bitcoin` entitlement.
+with an active, unexpired `mastering-bitcoin` entitlement.
+
+Course IDs identify entitlements; `pageSlug` in `data/courses.js` preserves each
+existing member-course URL and must match its HTML filename.
 
 The old `/members/course.html` address redirects to the community course,
 which performs the same entitlement checks as its new address.

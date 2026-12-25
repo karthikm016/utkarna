@@ -72,6 +72,7 @@
     var ids = new Set();
     courses.forEach(function (course) {
       if (!course || typeof course.id !== "string" || !courseIdPattern.test(course.id) || ids.has(course.id) ||
+          typeof course.pageSlug !== "string" || !courseIdPattern.test(course.pageSlug) ||
           typeof course.title !== "string" || !course.title.trim() ||
           typeof course.description !== "string" || !course.description.trim() ||
           typeof course.published !== "boolean" ||
@@ -314,7 +315,7 @@
             card.appendChild(element("p", course.description));
             if (available(course)) {
               var link = element("a", "Open course", "ut-button");
-              link.href = new URL("members/courses/" + course.id + ".html", siteRoot).href;
+              link.href = new URL("members/courses/" + course.pageSlug + ".html", siteRoot).href;
               link.setAttribute("aria-label", "Open " + course.title);
               card.appendChild(link);
             } else {
