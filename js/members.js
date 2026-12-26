@@ -57,8 +57,7 @@
         var id = entry[0], entitlement = entry[1];
         if (!courseIdPattern.test(id) || !entitlement || typeof entitlement !== "object" ||
             (entitlement.status !== "active" && entitlement.status !== "inactive") ||
-            (entitlement.expiry !== null && !validDate(entitlement.expiry)) ||
-            (entitlement.status === "active" && !validDate(entitlement.expiry))) {
+            (entitlement.expiry !== null && !validDate(entitlement.expiry))) {
           throw new Error("Invalid course entitlement");
         }
       });
@@ -105,7 +104,7 @@
     if (!Object.prototype.hasOwnProperty.call(member.courses, course.id)) return "missing";
     var access = member.courses[course.id];
     if (access.status === "inactive") return "inactive";
-    return access.expiry < todayInIndia() ? "expired" : "active";
+    return access.expiry !== null && access.expiry < todayInIndia() ? "expired" : "active";
   }
 
   function accessMessage(status) {

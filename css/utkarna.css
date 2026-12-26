@@ -87,7 +87,10 @@ body.ut-dark .ut-skip-link { color: var(--bg); }
   cursor: pointer;
 }
 .ut-nav-toggle { display: none; margin-left: auto; }
-.ut-theme-toggle { margin-left: 2px; }
+.ut-theme-toggle {
+  margin-left: 2px; width: 44px; min-height: 44px;
+  padding: 0; font-size: 22px; line-height: 1;
+}
 
 .ut-hero { padding: 92px 0 78px; border-bottom: 1px solid var(--line); }
 .ut-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 70px; align-items: center; }
@@ -408,4 +411,38 @@ body.ut-dark .ut-skip-link { color: var(--bg); }
 .ut-pricing-panel .ut-price { font-size: 32px; font-weight: 800; margin: 16px 0; }
 .ut-pricing-panel .ut-renewal { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
 
- 
+.ut-learning-page .ut-learning-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.ut-learning-page .ut-offering-card { min-width: 0; }
+.ut-learning-page .ut-learning-status { color: var(--accent-text); font-weight: 800; }
+.ut-learning-upgrade { margin: 32px 0; }
+.ut-learning-upgrade p:last-child { margin-bottom: 0; }
+.ut-learning-comparison-heading { font-size: 23px; }
+.ut-learning-table-hint { display: none; color: var(--muted); }
+.ut-learning-table-wrap { overflow-x: auto; }
+.ut-learning-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  background: var(--bg);
+}
+.ut-learning-table th, .ut-learning-table td {
+  padding: 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+@media (max-width: 900px) {
+  .ut-learning-page .ut-learning-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 680px) {
+  .ut-learning-page .ut-learning-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ut-learning-table-hint { display: block; }
+}

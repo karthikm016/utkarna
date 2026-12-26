@@ -44,11 +44,27 @@ window.UTKARNA_COURSES = [
     ]
   },
   {
+    id: "introduction-bitcoin",
+    pageSlug: "introduction-bitcoin",
+    title: "Introduction to Bitcoin (Kannada)",
+    description: "A structured introductory Bitcoin programme in Kannada.",
+    published: true,
+    modules: [
+      {
+        title: "Videos",
+        topics: [],
+        lessons: [
+          { title: "Video 1", videoId: "6zZzx3WI2uI" }
+        ]
+      }
+    ]
+  },
+  {
     id: "mastering-bitcoin",
     pageSlug: "advanced-bitcoin",
     title: "Mastering Bitcoin: The Advanced Technical Masterclass",
     description: "Explore the technical aspects of the Mastering Bitcoin book.",
-    published: true,
+    published: false,
     modules: [
       {
         title: "Videos",

@@ -17,7 +17,7 @@
   <script>try{if(localStorage.getItem("utkarna-theme")==="dark"){document.documentElement.dataset.theme="dark"}}catch(e){}</script>
   <link rel="stylesheet" href="../css/utkarna.css">
 </head>
-<body>
+<body class="ut-learning-page">
   <a class="ut-skip-link" href="#main">Skip to main content</a>
   <header class="ut-navbar"><div class="ut-container ut-nav-inner">
     <a class="ut-brand" href="../index.html" aria-label="UTKARNA home"><img src="../images/utkarna-logo.png" width="1106" height="344" alt=""></a>
@@ -29,79 +29,104 @@
     <button class="ut-theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark</button>
   </div></header>
   <main id="main">
-      <section class="ut-page-head" style="padding: 24px 0;"><div class="ut-container">
-        <h1 style="font-size: 32px; margin: 0;">Bitcoin Learning</h1>
-        <p style="margin: 12px 0 0;">Learn Bitcoin. Secure your wealth. Take control to Preserve Your Sovereignty.</p>
-      </div></section>
+    <section class="ut-page-head"><div class="ut-container">
+      <h1>Bitcoin Learning</h1>
+      <p>Learn Bitcoin. Secure your wealth. Take control to Preserve Your Sovereignty.</p>
+    </div></section>
 
-      <div class="ut-container" style="padding: 40px 0;">
-        <div class="ut-offering-grid ut-offerings-list" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px;">
-          
-          <!-- Education -->
-          <article class="ut-offering-card">
-            <small>Bitcoin Education</small>
-            <h2>Bitcoin Technical Community (Kannada)</h2>
-            <p>Structured Bitcoin learning, guidance on buying Bitcoin, taking self-custody, and learning together with the community.</p>
-            <div class="ut-price-tag">₹5,900 <span>Initial 12-month membership.</span></div>
-            <a class="ut-button" href="../learn/bitcoin-community.html">Explore Bitcoin Learning</a>
-          </article>
-          <!-- Hardware -->
-          <article class="ut-offering-card">
-            <small>Hardware Wallets</small>
-            <h2>Buy Bitcoin Hardware Wallet — SeedSigner</h2>
-            <p>A fully assembled, air-gapped Bitcoin signing device.</p>
-            <div class="ut-price-tag">₹12,499 <span>SD card included.</span></div>
-            <p><a href="https://wa.me/919019758748?text=Bitcoin%20Hardware%20Wallet%20enquiry." aria-label="Enquire about Bitcoin Hardware Wallet on WhatsApp">Enquire on WhatsApp</a></p>
-            <a class="ut-button" href="../learn/hardware-wallet.html">View product details</a>
-          </article>
-
-          <!-- Reserve -->
-          <article class="ut-offering-card">
-            <small>Strategic Bitcoin Reserve</small>
-            <h2>Strategic Bitcoin Reserve for Individuals and Families</h2>
-            <p>Personalised Bitcoin custody design, implementation guidance and recovery planning.</p>
-            <div class="ut-price-tag">₹24,900 <span>Base launch price.</span></div>
-            <p><a href="https://wa.me/919019758748?text=Strategic%20Bitcoin%20Reserve%20enquiry." aria-label="Enquire about Strategic Bitcoin Reserve for Individuals and Families on WhatsApp">Enquire on WhatsApp</a></p>
-            <a class="ut-button" href="../learn/strategic-reserve.html" aria-label="View Strategic Bitcoin Reserve for Individuals and Families service details">View service details</a>
-          </article>
-          <article class="ut-offering-card">
-            <small>Strategic Bitcoin Reserve</small>
-            <h2>Strategic Bitcoin Reserve for HNIs</h2>
-            <p>Private, personalised guidance for more complex Bitcoin custody requirements.</p>
-            <div class="ut-price-tag">Pricing on Request <span>Private consultation; personalised pricing.</span></div>
-            <a class="ut-button" href="../learn/strategic-reserve-hnis.html" aria-label="View Strategic Bitcoin Reserve for HNIs service details">View service details</a>
-          </article>
-          <article class="ut-offering-card">
-            <small>Strategic Bitcoin Reserve</small>
-            <h2>Inheritance Planning</h2>
-            <p style="font-weight: 800; color: var(--accent-text); margin: 16px 0;">COMING SOON</p>
-            <p>Future educational offering regarding Bitcoin self-custody and transfer of wealth.</p>
-          </article>
-
-          <!-- Education -->
-          <article class="ut-offering-card">
-            <small>Bitcoin Education</small>
-            <h2>Mastering Bitcoin: The Advanced Technical Masterclass</h2>
-            <p>Explore the technical aspects of the Mastering Bitcoin book.</p>
-            <a class="ut-button ut-button-secondary" href="../learn/mastering-bitcoin.html">View course details</a>
-          </article>
-
-          <!-- Workshops -->
-          <article class="ut-offering-card">
-            <small>Workshops & Seminars</small>
-            <h2>Bitcoin Workshops</h2>
-            <p>Practical sessions covering various aspects of Bitcoin technology and adoption. Free and invitation-based, currently available only in Tumakuru and Bengaluru.</p>
-            <a class="ut-button ut-button-secondary" href="../contact/" style="margin-top: auto;">Invite UTKARNA</a>
-          </article>
-          <article class="ut-offering-card">
-            <small>Workshops & Seminars</small>
-            <h2>College Seminars: Bitcoin and Cryptography</h2>
-            <p>Academic seminars introducing students to the fundamentals of Bitcoin and cryptography. Free and invitation-based, currently available only in Tumakuru and Bengaluru.</p>
-            <a class="ut-button ut-button-secondary" href="../contact/" style="margin-top: auto;">Invite UTKARNA</a>
-          </article>
-        </div>
+    <section class="ut-section" aria-label="Bitcoin learning and services">
+      <div class="ut-container">
+      <div class="ut-offering-grid ut-learning-grid">
+        <article id="free-masterclass" class="ut-offering-card">
+          <small>Bitcoin Education</small>
+          <h2>Bitcoin Masterclass in Kannada</h2>
+          <p>Start with a free introductory Kannada Bitcoin learning resource.</p>
+          <div class="ut-price-tag">FREE <span>Watch on YouTube.</span></div>
+          <a class="ut-button" href="https://youtube.com/playlist?list=PLkHlczqqU-jn-GxCvLcGwTEnJyIWENG8T">Watch Free Masterclass</a>
+        </article>
+        <article id="introduction-bitcoin" class="ut-offering-card">
+          <small>Bitcoin Education</small>
+          <h2>Introduction to Bitcoin (Kannada)</h2>
+          <p>A structured introductory programme delivered through UTKARNA Academy and the member portal.</p>
+          <div class="ut-price-tag">₹999</div>
+          <a class="ut-button" href="../contact/">Enquire to Enrol</a>
+        </article>
+        <article id="technical-community" class="ut-offering-card">
+          <small>Bitcoin Education</small>
+          <h2>Bitcoin Technical Community (Kannada)</h2>
+          <p>Structured Bitcoin learning, guidance on buying Bitcoin, taking self-custody, and learning together with the community through UTKARNA Academy and Community.</p>
+          <div class="ut-price-tag">₹5,900 <span>Initial 12-month membership.</span></div>
+          <a class="ut-button" href="../learn/bitcoin-community.html">Explore Bitcoin Learning</a>
+        </article>
+        <article id="family-reserve" class="ut-offering-card">
+          <small>Strategic Bitcoin Reserve</small>
+          <h2>Bitcoin Reserve for Individuals and Families</h2>
+          <p>Personalised Bitcoin custody design, implementation guidance and recovery planning.</p>
+          <div class="ut-price-tag">₹24,900 <span>Base launch price.</span></div>
+          <p><a href="https://wa.me/919019758748?text=Strategic%20Bitcoin%20Reserve%20enquiry." aria-label="Enquire about Strategic Bitcoin Reserve for Individuals and Families on WhatsApp">Enquire on WhatsApp</a></p>
+          <a class="ut-button" href="../learn/strategic-reserve.html">View service details</a>
+        </article>
+        <article id="hni-reserve" class="ut-offering-card">
+          <small>Strategic Bitcoin Reserve</small>
+          <h2>Advanced Bitcoin Reserve for HNIs</h2>
+          <p>Private, personalised guidance for more complex Bitcoin custody requirements.</p>
+          <div class="ut-price-tag">Pricing on Request <span>Private consultation; personalised pricing.</span></div>
+          <a class="ut-button" href="../learn/strategic-reserve-hnis.html">View service details</a>
+        </article>
+        <article id="seedsigner" class="ut-offering-card">
+          <small>Hardware Wallets</small>
+          <h2>Buy Bitcoin Hardware Wallet — SeedSigner</h2>
+          <p>A fully assembled, air-gapped Bitcoin signing device.</p>
+          <div class="ut-price-tag">₹12,499 <span>SD card included.</span></div>
+          <p><a href="https://wa.me/919019758748?text=Bitcoin%20Hardware%20Wallet%20enquiry." aria-label="Enquire about Bitcoin Hardware Wallet on WhatsApp">Enquire on WhatsApp</a></p>
+          <a class="ut-button" href="../learn/hardware-wallet.html">View product details</a>
+        </article>
+        <article id="inheritance-planning" class="ut-offering-card">
+          <small>Strategic Bitcoin Reserve</small>
+          <h2>Inheritance Planning</h2>
+          <p class="ut-learning-status">Coming Soon</p>
+          <p>Future educational offering regarding Bitcoin self-custody and transfer of wealth.</p>
+        </article>
+        <article id="mastering-bitcoin" class="ut-offering-card">
+          <small>Bitcoin Education</small>
+          <h2>Mastering Bitcoin: The Advanced Technical Masterclass</h2>
+          <p class="ut-learning-status">Coming Soon</p>
+          <p>Explore the technical aspects of the Mastering Bitcoin book.</p>
+          <a class="ut-button ut-button-secondary" href="../learn/mastering-bitcoin.html">View course details</a>
+        </article>
+        <article id="bitcoin-workshops" class="ut-offering-card">
+          <small>Workshops &amp; Seminars</small>
+          <h2>Bitcoin Workshops</h2>
+          <p>Practical sessions covering various aspects of Bitcoin technology and adoption. Free and invitation-based, currently available only in Tumakuru and Bengaluru.</p>
+          <a class="ut-button ut-button-secondary" href="../contact/">Invite UTKARNA</a>
+        </article>
+        <article id="college-seminars" class="ut-offering-card">
+          <small>Workshops &amp; Seminars</small>
+          <h2>College Seminars: Bitcoin and Cryptography</h2>
+          <p>Academic seminars introducing students to the fundamentals of Bitcoin and cryptography. Free and invitation-based, currently available only in Tumakuru and Bengaluru.</p>
+          <a class="ut-button ut-button-secondary" href="../contact/">Invite UTKARNA</a>
+        </article>
       </div>
-
+      <div class="placeholder-block ut-learning-upgrade">
+        <strong>Upgrade without paying twice.</strong>
+        <p>Join Introduction to Bitcoin for ₹999. Upgrade to Bitcoin Technical Community within 12 months of enrolment and receive full credit for your ₹999 payment. Pay only ₹4,901 to upgrade.</p>
+        <p>UTKARNA manually verifies your original payment and upgrade eligibility.</p>
+      </div>
+      <h2 class="ut-learning-comparison-heading">Compare the programmes</h2>
+      <p class="ut-learning-table-hint">Scroll horizontally to see the full comparison.</p>
+      <div class="ut-learning-table-wrap" role="region" aria-label="Programme comparison; scroll horizontally to see all columns" tabindex="0">
+        <table class="ut-learning-table">
+          <thead>
+            <tr><th scope="col">Programme</th><th scope="col">Price</th><th scope="col">Purpose</th><th scope="col">Delivery and benefits</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Bitcoin Masterclass in Kannada</th><td>FREE</td><td>Introductory learning</td><td>Free YouTube playlist</td></tr>
+            <tr><th scope="row">Introduction to Bitcoin (Kannada)</th><td>₹999</td><td>Structured introduction</td><td>UTKARNA Academy / member portal</td></tr>
+            <tr><th scope="row">Bitcoin Technical Community (Kannada)</th><td>₹5,900</td><td>Structured learning and self-custody</td><td>Academy, community discussions and group sessions; initial 12-month membership</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></section>
   </main>
   <footer class="ut-footer"><div class="ut-container ut-footer-inner"><p><strong>UTKARNA</strong> · Independent Bitcoin education</p><p><a href="../contact/">Contact UTKARNA</a></p></div></footer>
   <script src="../js/utkarna.js"></script>

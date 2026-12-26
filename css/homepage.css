@@ -210,6 +210,42 @@
   padding: 22px 24px;
 }
 
+.ut-follow h2 { text-align: center; }
+.ut-follow-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.ut-homepage .ut-follow-card,
+.ut-contact-page .ut-follow-card {
+  flex: 0 1 calc((100% - 60px) / 4);
+  min-width: 0;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ut-follow-card:hover { border-color: var(--accent); }
+.ut-follow-card svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @media (max-width: 900px) {
   .ut-homepage .ut-hero {
     width: min(var(--max), calc(100% - 40px));
@@ -243,6 +279,9 @@
     grid-template-columns: 1fr;
     gap: 12px;
   }
+
+  .ut-homepage .ut-follow-card,
+  .ut-contact-page .ut-follow-card { flex-basis: calc((100% - 40px) / 3); }
 }
 
 @media (max-width: 680px) {
@@ -317,4 +356,7 @@
   .ut-homepage .ut-offering-card {
     min-height: 0;
   }
+
+  .ut-homepage .ut-follow-card,
+  .ut-contact-page .ut-follow-card { flex-basis: calc((100% - 20px) / 2); }
 }

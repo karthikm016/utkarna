@@ -45,12 +45,13 @@ each hash must appear only once.
 ```
 
 Never put phone numbers in the file. The supported course IDs are
-`bitcoin-technical-community` and `mastering-bitcoin`. Each course has an independent entitlement:
+`bitcoin-technical-community`, `introduction-bitcoin` and `mastering-bitcoin`. Each course has an independent entitlement:
 add its course ID under `courses`, set its status to `active`, and provide its
-own expiry. A course can be omitted when the member has no entitlement.
+own expiry or `null` for permanent access. A course can be omitted when the member has no entitlement.
 To renew, update that course's expiry and status; to deactivate, set its status
 to `inactive` (its expiry can be `null`). Active entitlements require a valid
-`YYYY-MM-DD` expiry, inclusive through the end of the date in India. An expired
+`YYYY-MM-DD` expiry or `null` for no expiry. Dates are inclusive through the end
+of the date in India. An expired
 or inactive course does not prevent access to another active, unexpired course.
 There is no separate membership-level status or expiry. Invalid records prevent
 verification. A recognised member with no available active courses can log in
@@ -67,7 +68,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\members\validate-membe
 
 Correct any reported errors and rerun until it reports the data is valid.
 The execution-policy option applies only to that PowerShell process.
-This checks the JSON structure, unique hashes, the two supported course IDs, statuses and dates;
+This checks the JSON structure, unique hashes, the supported course IDs, statuses and dates;
 it does not verify enrolments or publish changes. Invalid data blocks membership
 verification for everyone, so do not publish until the check passes.
 
@@ -77,9 +78,11 @@ Edit `data/courses.js` to add or reorder modules and lessons. Each module has
 a `title`, a `topics` array and a `lessons` array. Add an approved lesson as
 `{ title: "Lesson title", videoId: "11-character-ID" }`; the order in the array
 is the display order. Kannada lesson titles can include `lang: "kn"`. The
-community course retains its modules and videos. Mastering Bitcoin: The Advanced
-Technical Masterclass is published with one video and is available to members
-with an active, unexpired `mastering-bitcoin` entitlement.
+community course retains its modules and videos. Introduction to Bitcoin is
+published and available to members with an active entitlement. Mastering Bitcoin:
+The Advanced Technical Masterclass remains unpublished and unavailable through
+the portal, even if a member has an active entitlement. Course data and video IDs
+are publicly retrievable even while a course is unpublished.
 
 Course IDs identify entitlements; `pageSlug` in `data/courses.js` preserves each
 existing member-course URL and must match its HTML filename.

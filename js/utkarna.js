@@ -39,7 +39,7 @@
     var dark = document.body.classList.contains("ut-dark");
     themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
     themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    themeToggle.textContent = dark ? "Light" : "Dark";
+    themeToggle.textContent = dark ? "☀" : "☾";
   }
   applyThemeLabel();
   if (themeToggle) {

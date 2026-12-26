@@ -49,15 +49,14 @@ for ($i = 0; $i -lt $data.members.Count; $i++) {
     }
     foreach ($course in $member.courses.PSObject.Properties) {
         $access = $course.Value
-        if ($course.Name -cnotin @('bitcoin-technical-community', 'mastering-bitcoin')) {
+        if ($course.Name -cnotin @('bitcoin-technical-community', 'introduction-bitcoin', 'mastering-bitcoin')) {
             throw "$label has an unknown course ID '$($course.Name)'."
         }
         if ($access -isnot [pscustomobject] -or
             $access.PSObject.Properties.Name -cnotcontains 'status' -or
             $access.status -isnot [string] -or $access.status -cnotin @('active', 'inactive') -or
             $access.PSObject.Properties.Name -cnotcontains 'expiry' -or
-            ($null -ne $access.expiry -and -not (Test-MemberDate $access.expiry)) -or
-            ($access.status -ceq 'active' -and -not (Test-MemberDate $access.expiry))) {
+            ($null -ne $access.expiry -and -not (Test-MemberDate $access.expiry))) {
             throw "$label has an invalid entitlement for course '$($course.Name)'."
         }
     }
