@@ -169,7 +169,7 @@
         });
         answer.appendChild(list);
       } else {
-        answer.appendChild(element("p", "Lesson videos: awaiting links from UTKARNA.", "ut-members-hint"));
+        answer.appendChild(element("p", "No lessons are available in this module.", "ut-members-hint"));
       }
       details.addEventListener("toggle", function () {
         if (!details.open) {
