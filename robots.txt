@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Member pages use noindex tags, which crawlers must be able to read.
+Sitemap: https://utkarna.in/sitemap.xml
