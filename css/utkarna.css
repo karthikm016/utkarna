@@ -167,7 +167,8 @@ body.ut-dark .ut-skip-link { color: var(--bg); }
 
 .ut-contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; }
 .ut-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 34px 0; }
-.ut-footer-inner { display: flex; justify-content: space-between; gap: 24px; color: var(--muted); font-size: 14px; }
+.ut-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; color: var(--muted); font-size: 14px; }
+.ut-footer-policies { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
 .ut-homepage .ut-hero {
   padding: 78px 0 68px;

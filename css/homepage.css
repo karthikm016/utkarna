@@ -237,14 +237,24 @@
 }
 .ut-follow-card:hover { border-color: var(--accent); }
 .ut-follow-card svg {
-  width: 30px;
-  height: 30px;
+  width: 54px;
+  height: 54px;
+  padding: 12px;
+  border-radius: 50%;
+  color: #fff;
   fill: none;
-  stroke: var(--accent-text);
+  stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.ut-follow-whatsapp svg { background: #168542; }
+.ut-follow-x svg { background: #111; }
+.ut-follow-email svg { background: #f7bd19; color: #493000; }
+.ut-follow-youtube svg { background: #d90000; }
+.ut-follow-facebook svg { background: #315b9d; }
+.ut-follow-instagram svg { background: linear-gradient(135deg, #6923a6, #a5085c, #a44200); }
+.ut-follow-call svg { background: #995000; }
 
 @media (max-width: 900px) {
   .ut-homepage .ut-hero {
