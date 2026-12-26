@@ -2,7 +2,7 @@ window.UTKARNA_COURSES = [
   {
     id: "bitcoin-technical-community",
     pageSlug: "bitcoin-community",
-    title: "Bitcoin Technical Community",
+    title: "Bitcoin Technical Community in Kannada",
     description: "Learn about money, Bitcoin and self-custody with the Kannada community.",
     published: true,
     modules: [
@@ -46,7 +46,7 @@ window.UTKARNA_COURSES = [
   {
     id: "introduction-bitcoin",
     pageSlug: "introduction-bitcoin",
-    title: "Introduction to Bitcoin (Kannada)",
+    title: "Introduction to Bitcoin in Kannada",
     description: "A structured introductory Bitcoin programme in Kannada.",
     published: true,
     modules: [

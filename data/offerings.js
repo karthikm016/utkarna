@@ -1,6 +1,6 @@
 window.UtkarnaOfferings = [
   {
-    title: "Bitcoin Technical Community (Kannada)",
+    title: "Bitcoin Technical Community in Kannada",
     type: "Community",
     slug: "bitcoin-community"
   },

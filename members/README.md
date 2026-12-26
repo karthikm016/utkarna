@@ -78,7 +78,7 @@ Edit `data/courses.js` to add or reorder modules and lessons. Each module has
 a `title`, a `topics` array and a `lessons` array. Add an approved lesson as
 `{ title: "Lesson title", videoId: "11-character-ID" }`; the order in the array
 is the display order. Kannada lesson titles can include `lang: "kn"`. The
-community course retains its modules and videos. Introduction to Bitcoin is
+community course retains its modules and videos. Introduction to Bitcoin in Kannada is
 published and available to members with an active entitlement. Mastering Bitcoin:
 The Advanced Technical Masterclass remains unpublished and unavailable through
 the portal, even if a member has an active entitlement. Course data and video IDs
